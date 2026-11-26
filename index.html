@@ -3,9 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Aktivitetshjelpen</title>
 </head>
 <body>
-    det
+    <div class="mobil">
+      
+        <!-- toppbar -->
+          <header class="topp">
+            <span>AKTIVITETSHJELPEN</span>
+            <button onclick="visSkjerm('filter')">🔍</button>
+        </header>
+        
+        <!-- Hjem-skjermen -->
+        <section id="hjem" class="skjerm aktiv">
+            <h1>Hei, hva tregner du i dag?</h1>
+            <button class="stor-knapp" onclick="visSkjerm('aktiviteter')">Aktiviteter</button>
+            <button class="stor-knapp" onclick="visSkjerm('kart')">Kart</button>
+            <button class="stor-knapp" onclick="visSkjerm('hurtigvalg')">Hurtigvalg</button>
+            <button class="stor-knapp" onclick="visSkjerm('favoritter')">Mine Favoritter</button>
+        </section>
+
+        <!-- aktivitetsliste -->
+        <section id="aktiviteter" class="skjerm">
+            <h2>Aktiviteter</h2>
+            <div id="liste-boks"></div>
+        </section>
+
+        <!-- filter -->
+         <section id="filter" class="skjerm">
+            <h2>Søk med filter</h2>
+            <p>Velg en alder</p>
+            <select id="alder-valg" onchange="filtrer()">
+                <option value="alle">Alle aldre</option>
+                <option value="0-2">0-2 år</option>
+                <option value="3-6">3-6 år</option>
+                <option value="7-12">7-12 år</option>
+            </select>
+         </section>
+
+    </div>
+    
+
 </body>
-</html>dsa
+</html> 
