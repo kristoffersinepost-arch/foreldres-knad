@@ -30,7 +30,7 @@
         </section>
 
         <!-- filter -->
-         <section id="filter" class="skjerm">
+        <section id="filter" class="skjerm">
             <h2>Søk med filter</h2>
             <p>Velg en alder</p>
             <select id="alder-valg" onchange="filtrer()">
@@ -39,7 +39,25 @@
                 <option value="3-6">3-6 år</option>
                 <option value="7-12">7-12 år</option>
             </select>
-         </section>
+            <p>Velg pris:</p>
+            <button class="liten-knapp" onclick="filtrerPris('Gratis')">Gratis</button>
+            <button class="liten-knapp" onclick="filtrerPris('Lavpris')">Lavpris</button>
+            <button class="liten-knapp" onclick="filtrerPris('Høypris')">Høypris</button>
+        </section>
+
+        <!--kart -->
+        <section id="kart" class="skjerm">
+            <h2>Kartvisning</h2>
+            <div class="boks">
+                <p> ! <strong>Din posisjon</strong></p>
+                <p>. Parkene i sentrum (Gratis)</p>
+                <p>. Tur i skogen (Gratis)</p>
+                <p>. sykkelutleie (Lavpris)</p>
+            </div>
+            </section>
+            
+            
+        
 
     </div>
     
