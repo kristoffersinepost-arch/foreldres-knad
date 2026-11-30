@@ -7,13 +7,13 @@
 </head>
 <body>
     <div class="mobil">
-      
+
         <!-- toppbar -->
           <header class="topp">
             <span>AKTIVITETSHJELPEN</span>
             <button onclick="visSkjerm('filter')">🔍</button>
         </header>
-        
+
         <!-- Hjem-skjermen -->
         <section id="hjem" class="skjerm aktiv">
             <h1>Hei, hva tregner du i dag?</h1>
@@ -30,15 +30,16 @@
         </section>
 
         <!-- filter -->
+         <section id="filter" class="skjerm">
         <section id="filter" class="skjerm">
             <h2>Søk med filter</h2>
             <p>Velg en alder</p>
             <select id="alder-valg" onchange="filtrer()">
-                <option value="alle">Alle aldre</option>
-                <option value="0-2">0-2 år</option>
+
                 <option value="3-6">3-6 år</option>
                 <option value="7-12">7-12 år</option>
             </select>
+         </section>
             <p>Velg pris:</p>
             <button class="liten-knapp" onclick="filtrerPris('Gratis')">Gratis</button>
             <button class="liten-knapp" onclick="filtrerPris('Lavpris')">Lavpris</button>
@@ -60,7 +61,4 @@
         
 
     </div>
-    
-
 </body>
-</html> 
