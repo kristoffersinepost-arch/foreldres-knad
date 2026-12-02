@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aktivitetshjelpen</title>
+    <link rel="stylesheet" href="foreldre.css">
 </head>
 <body>
     <div class="mobil">
@@ -35,9 +36,11 @@
             <h2>Søk med filter</h2>
             <p>Velg en alder</p>
             <select id="alder-valg" onchange="filtrer()">
-
-                <option value="3-6">3-6 år</option>
-                <option value="7-12">7-12 år</option>
+                <option value="0-6">0-6 år</option>
+                <option value="6-12">6-12 år</option>
+                <option value="12-16">12-16 år</option>
+                <option value="16-18">16-18 år</option>
+                <option value="18-">18+</option>
             </select>
          </section>
             <p>Velg pris:</p>
@@ -55,10 +58,17 @@
                 <p>. Tur i skogen (Gratis)</p>
                 <p>. sykkelutleie (Lavpris)</p>
             </div>
-            </section>
-            
-            
-        
+        </section>
+
+        <!--hurtigvalg-->
+        <section id="hurtigvalg" class="skjerm">
+            <h2>Hurtigvalg: rask å starte</h2>
+            <p><strong>ute nå - ingen forberedelse</strong></p>
+            <ul>
+            <li>Finn 5 kongler i skogen</li>
+            <li>tegn med gatekritt</li>
+            <li>Mat endene i parken</li>
+            </ul>
 
     </div>
 </body>
