@@ -6,7 +6,7 @@
     <title>Aktivitetshjelpen</title>
     <link rel="stylesheet" href="foreldre.css">
 </head>
-<body>
+ <body>
     <div class="mobil">
 
         <!-- toppbar -->
@@ -69,6 +69,34 @@
             <li>tegn med gatekritt</li>
             <li>Mat endene i parken</li>
             </ul>
+        </section>
+
+        <!-- Favoritter -->
+        <section id="favoritter" class="skjerm">
+            <h2>Mine Favoritter</h2>
+            <div id="favoritt-liste">Ingen favoritter lagt til ennå.</div>
+        </section>
+
+        <!--profil-->
+        <section>
+            <h2>Min Profil</h2>
+            <input type="text" id="profil-navn" placeholder="Navn">
+            <input type="text" id="profil-alder" placeholder="Alder">
+            <div class="boks">
+             <strong>Personvern / GDPR</strong>
+             <p>Data lagres kun lokalt i denne prototypen</p>
+            </div>
+        </section>
+
+        <nav>
+            <button onclick="visSkjerm('hjem')">Hjem</button>
+            <button onclick="visSkjerm('aktiviteter')">Aktiviteter</button>
+            <button onclick="visSkjerm('kart')">Kart</button>
+            <button onclick="visSkjerm('hurtigvalg')">Hurtigvalg</button>
+            <button onclick="visSkjerm('favoritter')">Mine Favoritter</button>
+        </nav>
 
     </div>
-</body>
+    <script src="foreldre.js"></script>
+ </body>
+</html>
