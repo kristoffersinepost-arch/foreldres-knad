@@ -20,3 +20,16 @@ function visSkjerm(navn) {
         valgtSkjerm.classList.add('aktiv');
     }
 }
+
+// viser aktivtetslisten i #liste-boks 
+
+function tegnliste(liste) {
+    const boks = document.querySelector('liste-boks')
+    boks.innerHTML = '';
+
+    if (list.length === 0) {
+        boks.innerHTML = '<p>Ingen aktiviteter funnet.</p>';
+        return;
+    }
+   
+}
