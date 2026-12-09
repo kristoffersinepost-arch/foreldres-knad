@@ -61,11 +61,30 @@
     <main id="skjerm-hurtigvalg" class="skjerm">
       <h2>HURTIGVALG: RASK Å STARTE</h2>
       <span class="badge">UTE NÅ – INGEN FORBEREDELSE</span>
-      <ul>
-        <li>Finn 5 kongler i skogen</li>
-        <li>Tegn med gatekritt</li>
-        <li>Mat endene i parken</li>
-      </ul>
+
+      <div class="hurtig-kort">
+        <div>
+          <strong>Sightseeing</strong><br>
+          <small>Gratis • 15–30 min</small>
+        </div>
+        <button onclick="byttHjerte(this)">🤍</button>
+      </div>
+
+      <div class="hurtig-kort">
+        <div>
+          <strong>Tegn med gatekritt</strong><br>
+          <small>Gratis • 15–45 min</small>
+        </div>
+        <button onclick="byttHjerte(this)">🤍</button>
+      </div>
+
+      <div class="hurtig-kort">
+        <div>
+          <strong>Mat endene i parken</strong><br>
+          <small>Gratis • 20 min</small>
+        </div>
+        <button onclick="byttHjerte(this)">🤍</button>
+      </div>
     </main>
 
     <!-- SKJERM 5: FAVORITTER -->
@@ -74,15 +93,14 @@
       <div id="favoritt-liste">Ingen favoritter lagt til ennå.</div>
     </main>
 
+  
+    <!-- SKJERM 6: KART -->
+    
     <!-- SKJERM 6: KART -->
     <main id="skjerm-kart" class="skjerm">
       <h2>KARTVISNING</h2>
       <div class="kart-boks">
-        <p>📍 <strong>Din posisjon</strong></p>
-        <p>• Fotballbane (Gratis)</p>
-        <p>• Tur i skogen (Gratis)</p>
-        <p>• Sykkelutleie (Lavpris)</p>
-        <p>• Klatring (Høypris)</p>
+        <img src="img/roman.png" alt="Kart over aktiviteter" class="kart-bilde">
       </div>
     </main>
 
@@ -98,11 +116,11 @@
 
     <!-- Bunnmeny -->
     <nav class="bottom-nav">
-      <button onclick="byttSkjerm('hjem')">🏠</button>
-      <button onclick="byttSkjerm('aktiviteter')">📋</button>
-      <button onclick="byttSkjerm('filter')">🎛️</button>
-      <button onclick="byttSkjerm('kart')">📍</button>
-      <button onclick="byttSkjerm('profil')">👤</button>
+      <button onclick="byttSkjerm('hjem')">Hjem</button>
+      <button onclick="byttSkjerm('aktiviteter')">Aktiviteter</button>
+      <button onclick="byttSkjerm('filter')">Filter</button>
+      <button onclick="byttSkjerm('kart')">Kart</button>
+      <button onclick="byttSkjerm('profil')">Profil</button>
     </nav>
 
   </div>
