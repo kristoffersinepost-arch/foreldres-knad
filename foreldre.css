@@ -1,234 +1,201 @@
-/* 1. Reset & Base Typography */
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
 }
- 
+
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background-color: #e2e8f0; /* Soft slate backdrop for desktop viewing */
-    color: #1e293b;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
+  background-color: #e5e7eb;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
 }
- 
-/* 2. Mobile App Container */
-.mobil {
-    width: 100%;
-    max-width: 400px;
-    min-height: 100vh;
-    background-color: #f8fafc;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+
+.phone-container {
+  width: 375px;
+  height: 700px;
+  background-color: #f9fafb;
+  border: 3px solid #1f2937;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
- 
-/* Make it look like a sleek phone card on larger screens */
-@media (min-width: 450px) {
-    .mobil {
-        min-height: 760px;
-        max-height: 850px;
-        border-radius: 32px;
-        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
-        border: 8px solid #ffffff;
-    }
+
+.app-header {
+  background-color: #ffffff;
+  padding: 12px 14px;
+  border-bottom: 1px solid #d1d5db;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
 }
- 
-/* 3. Top Header Bar */
-.topp {
-    background-color: #ffffff;
-    padding: 18px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #e2e8f0;
-    position: sticky;
-    top: 0;
-    z-index: 10;
+
+.logo {
+  font-weight: bold;
+  font-size: 14px;
+  color: #0f766e;
 }
- 
-.topp span {
-    font-weight: 800;
-    font-size: 0.95rem;
-    letter-spacing: 0.08em;
-    color: #0d9488; /* Fresh Nordic Teal */
+
+.icon-btn {
+  background-color: #f3f4f6;
+  border: 1px solid #d1d5db;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
 }
- 
-.topp button {
-    background-color: #f1f5f9;
-    border: none;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    font-size: 1.1rem;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.2s, transform 0.1s;
+
+.button {
+  background-color: #ffffff;
+  color: #0f766e;
+  border: 1px solid #0f766e;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 13px;
+  cursor: pointer;
 }
- 
-.topp button:hover {
-    background-color: #e2e8f0;
+
+.button:hover {
+  background-color: #0f766e;
+  color: #ffffff;
 }
- 
-.topp button:active {
-    transform: scale(0.94);
+
+.skjult {
+  display: none;
 }
- 
-/* 4. Screen Switching Logic */
+
 .skjerm {
-    display: none; /* Hidden by default until JS adds .aktiv */
-    padding: 24px 20px;
-    flex: 1;
-    overflow-y: auto;
-    animation: fadeIn 0.25s ease-out;
+  display: none;
+  flex: 1;
+  padding: 18px;
+  overflow-y: auto;
 }
- 
+
 .skjerm.aktiv {
-    display: flex;
-    flex-direction: column;
+  display: block;
 }
- 
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
-}
- 
-/* Headings & Text */
+
 h1 {
-    font-size: 1.65rem;
-    font-weight: 700;
-    line-height: 1.25;
-    color: #0f172a;
-    margin-bottom: 24px;
+  font-size: 22px;
+  margin-bottom: 16px;
 }
- 
+
 h2 {
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 16px;
+  font-size: 18px;
+  margin-bottom: 12px;
 }
- 
-p {
-    font-size: 0.95rem;
-    color: #475569;
-    margin-bottom: 10px;
+
+.hjem-knapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
- 
-/* 5. Home Screen Big Buttons */
-.stor-knapp {
-    width: 100%;
-    padding: 20px 22px;
-    margin-bottom: 14px;
-    background-color: #ffffff;
-    color: #0f172a;
-    border: 1px solid #e2e8f0;
-    border-radius: 18px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    text-align: left;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    transition: all 0.2s ease;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+
+.hjem-knapper button {
+  width: 100%;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: left;
+  background-color: #ffffff;
+  border: 1px solid #9ca3af;
+  border-radius: 10px;
+  cursor: pointer;
 }
- 
-/* Adds a subtle arrow icon automatically */
-.stor-knapp::after {
-    content: "→";
-    color: #0d9488;
-    font-weight: 700;
-    transition: transform 0.2s ease;
+
+.hjem-knapper button:hover {
+  background-color: #f0fdfa;
+  border-color: #0f766e;
 }
- 
-.stor-knapp:hover {
-    border-color: #0d9488;
-    background-color: #f0fdfa;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(13, 148, 136, 0.12);
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
 }
- 
-.stor-knapp:hover::after {
-    transform: translateX(4px);
+
+select,
+input[type="text"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 14px;
+  border: 1px solid #9ca3af;
+  border-radius: 8px;
+  background-color: #ffffff;
 }
- 
-.stor-knapp:active {
-    transform: scale(0.98);
+
+.filter-rad {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
- 
-/* 6. Filter Screen Controls */
-select#alder-valg {
-    width: 100%;
-    padding: 14px 16px;
-    font-size: 1rem;
-    color: #0f172a;
-    background-color: #ffffff;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 12px;
-    margin-bottom: 24px;
-    cursor: pointer;
-    outline: none;
+
+.filter-btn {
+  padding: 8px 12px;
+  background-color: #0f766e;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
 }
- 
-select#alder-valg:focus {
-    border-color: #0d9488;
+
+.kort,
+.kart-boks,
+.gdpr-boks {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 12px;
+  margin-bottom: 10px;
 }
- 
-/* Pill buttons for Price */
-.liten-knapp {
-    display: inline-block;
-    padding: 10px 18px;
-    margin-right: 8px;
-    margin-bottom: 10px;
-    background-color: #ffffff;
-    color: #334155;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 999px; /* Pill shape */
-    font-size: 0.95rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s ease;
+
+.kort {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
- 
-.liten-knapp:hover,
-.liten-knapp:focus {
-    background-color: #0d9488;
-    color: #ffffff;
-    border-color: #0d9488;
+
+.kort button {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
 }
- 
-/* 7. Map / Info Card (.boks) */
-.boks {
-    background-color: #ffffff;
-    border-radius: 16px;
-    padding: 20px;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+
+.badge {
+  display: inline-block;
+  background-color: #ccfbf1;
+  color: #0f766e;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 10px;
 }
- 
-.boks p {
-    padding: 12px 0;
-    margin: 0;
-    border-bottom: 1px solid #f1f5f9;
-    color: #1e293b;
+
+ul {
+  padding-left: 18px;
 }
- 
-.boks p:first-child {
-    color: #0d9488;
-    background-color: #f0fdfa;
-    padding: 12px 14px;
-    border-radius: 10px;
-    border-bottom: none;
-    margin-bottom: 8px;
+
+li,
+.kart-boks p {
+  margin-bottom: 8px;
 }
- 
-.boks p:last-child {
-    border-bottom: none;
+
+.bottom-nav {
+  background-color: #ffffff;
+  border-top: 1px solid #d1d5db;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+}
+
+.bottom-nav button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
 }

@@ -1,111 +1,112 @@
 <!DOCTYPE html>
 <html lang="no">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aktivitetshjelpen</title>
-    <link rel="stylesheet" href="foreldre.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aktivitetshjelpen</title>
+  <link rel="stylesheet" href="foreldre.css">
 </head>
 <body>
-    <div class="mobil">
 
-        <!-- toppbar -->
-          <header class="topp">
-            <span>AKTIVITETSHJELPEN</span>
-            <button onclick="visSkjerm('filter')">🔍</button>
-        </header>
+  <div class="phone-container">
 
-        <!-- Hjem-skjermen -->
-        <section id="hjem" class="skjerm aktiv">
-            <h1>Hei, hva tregner du i dag?</h1>
-            <button class="stor-knapp" onclick="visSkjerm('aktiviteter')">Aktiviteter</button>
-            <button class="stor-knapp" onclick="visSkjerm('kart')">Kart</button>
-            <button class="stor-knapp" onclick="visSkjerm('hurtigvalg')">Hurtigvalg</button>
-            <button class="stor-knapp" onclick="visSkjerm('favoritter')">Mine Favoritter</button>
-        </section>
+    <!-- Topptekst -->
+    <header class="app-header">
+      <button id="header-tilbake" class="button skjult" onclick="gaatilbake()">← Tilbake</button>
+      <span class="logo">AKTIVITETSHJELPEN</span>
+      <button onclick="byttSkjerm('filter')" class="icon-btn">🔍</button>
+    </header>
 
-        <section id="aktiviteter" class="skjerm">
-            <button class="tilbake-knapp" onclick="gaatilbake()">Tilbake</button>
-            <h2>Aktiviteter</h2>
-            <div id="liste-boks"></div>
-        </section>
+    <!-- SKJERM 1: HJEM -->
+    <main id="skjerm-hjem" class="skjerm aktiv">
+      <h1>HEI, HVA TRENGER DU I DAG?</h1>
+      <div class="hjem-knapper">
+        <button onclick="byttSkjerm('aktiviteter')">AKTIVITETER</button>
+        <button onclick="byttSkjerm('kart')">KART</button>
+        <button onclick="byttSkjerm('hurtigvalg')">HURTIGVALG</button>
+        <button onclick="byttSkjerm('favoritter')">MINE FAVORITTER</button>
+      </div>
+    </main>
 
-        <!-- aktivitetsliste -->
-        <section id="aktiviteter" class="skjerm">
-            <h2>Aktiviteter</h2>
-            <div id="liste-boks"></div>
-        </section>
+    <!-- SKJERM 2: AKTIVITETSLISTE -->
+    <main id="skjerm-aktiviteter" class="skjerm">
+      <h2>ALLE AKTIVITETER</h2>
+      <div id="aktivitets-liste"></div>
+    </main>
 
-        <!-- filter -->
-         <section id="filter" class="skjerm">
-        <section id="filter" class="skjerm">
-            <h2>Søk med filter</h2>
-            <p>Velg en alder</p>
-            <select id="alder-valg" onchange="filtrer()">
-                <option value="0-6">0-6 år</option>
-                <option value="6-12">6-12 år</option>
-                <option value="12-16">12-16 år</option>
-                <option value="16-18">16-18 år</option>
-                <option value="18-">18+</option>
-            </select>
-            <p>Velg pris:</p>
-            <button class="liten-knapp" onclick="filtrerPris('Gratis')">Gratis</button>
-            <button class="liten-knapp" onclick="filtrerPris('Lavpris')">Lavpris</button>
-            <button class="liten-knapp" onclick="filtrerPris('Høypris')">Høypris</button>
-        </section>
+    <!-- SKJERM 3: FILTERMENY -->
+    <main id="skjerm-filter" class="skjerm">
+      <h2>SØK MED FILTER</h2>
+      <label for="filter-alder">Alder:</label>
+      <select id="filter-alder" onchange="filtrerAlder()">
+        <option value="alle">Alle aldre</option>
+        <option value="0-6">0–6 år</option>
+        <option value="6-9">6–9 år</option>
+        <option value="6-12">6–12 år</option>
+        <option value="12-16">12–16 år</option>
+        <option value="16-18">16–18 år</option>
+        <option value="18-">18+ år</option>
+      </select>
 
-        <!--kart -->
-        <section id="kart" class="skjerm">
-            <h2>Kartvisning</h2>
-            <div class="boks">
-                <p> ! <strong>Din posisjon</strong></p>
-                <p>. Fotball bane(Gratis)</p>
-                <p>. Tur i skogen (Gratis)</p>
-                <p>. sykkelutleie (Lavpris)</p>
-                <p>. klatring (Høypris)</p>
-                <p>. fallskjermhopping (Hø)</p>
-            </div>
-        </section>
+      <label>Pris:</label>
+      <div class="filter-rad">
+        <button class="filter-btn" onclick="filtrerPris('Gratis')">GRATIS</button>
+        <button class="filter-btn" onclick="filtrerPris('Lavpris')">LAVPRIS</button>
+        <button class="filter-btn" onclick="filtrerPris('Høypris')">HØYPRIS</button>
+        <button class="filter-btn" onclick="filtrerPris('alle')">VIS ALLE</button>
+      </div>
+    </main>
 
-        <!--hurtigvalg-->
-        <section id="hurtigvalg" class="skjerm">
-            <h2>Hurtigvalg: rask å starte</h2>
-            <p><strong>ute nå - ingen forberedelse</strong></p>
-            <ul>
-            <li>Finn 5 kongler i skogen</li>
-            <li>tegn med gatekritt</li>
-            <li>Mat endene i parken</li>
-            </ul>
-        </section>
+    <!-- SKJERM 4: HURTIGVALG -->
+    <main id="skjerm-hurtigvalg" class="skjerm">
+      <h2>HURTIGVALG: RASK Å STARTE</h2>
+      <span class="badge">UTE NÅ – INGEN FORBEREDELSE</span>
+      <ul>
+        <li>Finn 5 kongler i skogen</li>
+        <li>Tegn med gatekritt</li>
+        <li>Mat endene i parken</li>
+      </ul>
+    </main>
 
-        <!-- Favoritter -->
-        <section id="favoritter" class="skjerm">
-            <h2>Mine Favoritter</h2>
-            <div id="favoritt-liste">Ingen favoritter lagt til ennå.</div>
-        </section>
+    <!-- SKJERM 5: FAVORITTER -->
+    <main id="skjerm-favoritter" class="skjerm">
+      <h2>MINE LAGREDE FAVORITTER</h2>
+      <div id="favoritt-liste">Ingen favoritter lagt til ennå.</div>
+    </main>
 
-        <!--profil-->
-        <section>
-            <h2>Min Profil</h2>
-            <input type="text" id="profil-navn" placeholder="Navn">
-            <input type="text" id="profil-alder" placeholder="Alder">
-            <div class="boks">
-             <strong>Personvern / GDPR</strong>
-             <p>Data lagres kun lokalt i denne prototypen</p>
-            </div>
-        </section>
-        <!--bunnmeny-->
-        <nav>
-            <button onclick="visSkjerm('hjem')">Hjem</button>
-            <button onclick="visSkjerm('aktiviteter')">Aktiviteter</button>
-            <button onclick="visSkjerm('kart')">Kart</button>
-            <button onclick="visSkjerm('hurtigvalg')">Hurtigvalg</button>
-            <button onclick="visSkjerm('favoritter')">Mine Favoritter</button>
-        </nav>
+    <!-- SKJERM 6: KART -->
+    <main id="skjerm-kart" class="skjerm">
+      <h2>KARTVISNING</h2>
+      <div class="kart-boks">
+        <p>📍 <strong>Din posisjon</strong></p>
+        <p>• Fotballbane (Gratis)</p>
+        <p>• Tur i skogen (Gratis)</p>
+        <p>• Sykkelutleie (Lavpris)</p>
+        <p>• Klatring (Høypris)</p>
+      </div>
+    </main>
 
-    </div>
-    <!--tilkoblingen til javascript-->
+    <!-- SKJERM 7: PROFIL -->
+    <main id="skjerm-profil" class="skjerm">
+      <h2>MIN PROFIL</h2>
+      <input type="text" id="profil-navn" placeholder="Navn">
+      <input type="text" id="profil-alder" placeholder="Alder">
+      <div class="gdpr-boks">
+        <strong>PERSONVERN / GDPR:</strong> Data lagres kun lokalt i denne prototypen.
+      </div>
+    </main>
+
+    <!-- Bunnmeny -->
+    <nav class="bottom-nav">
+      <button onclick="byttSkjerm('hjem')">🏠</button>
+      <button onclick="byttSkjerm('aktiviteter')">📋</button>
+      <button onclick="byttSkjerm('filter')">🎛️</button>
+      <button onclick="byttSkjerm('kart')">📍</button>
+      <button onclick="byttSkjerm('profil')">👤</button>
+    </nav>
+
+  </div>
+
   <script src="foreldre.js"></script>
-
 </body>
 </html>
