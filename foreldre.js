@@ -7,6 +7,7 @@ const aktiviteter = [
 ];
 
 let historikk = ["skjerm-hjem"];
+let favoritter = [];
 
 function oppdaterTilbakeKnapp(skjermId) {
   const knapp = document.getElementById("header-tilbake");
@@ -59,20 +60,56 @@ function tegnListe(liste) {
 
   liste.forEach(akt => {
     const alderTekst = akt.alder === "18-" ? "18+ år" : akt.alder + " år";
+    const erFavoritt = favoritter.includes(akt.id);
+    const hjerteIkon = erFavoritt ? "❤️" : "🤍";
+
     boks.innerHTML += `
       <div class="kort">
         <div>
           <strong>${akt.navn}</strong><br>
           <small>${akt.pris} | ${alderTekst}</small>
         </div>
-        <button onclick="byttHjerte(this)">🤍</button>
+        <button onclick="byttHjerte(${akt.id})">${hjerteIkon}</button>
       </div>
     `;
   });
 }
 
-function byttHjerte(knapp) {
-  knapp.textContent = knapp.textContent === "🤍" ? "❤️" : "🤍";
+function byttHjerte(id) {
+  if (favoritter.includes(id)) {
+    favoritter = favoritter.filter(favId => favId !== id);
+  } else {
+    favoritter.push(id);
+  }
+
+  tegnListe(aktiviteter);
+  tegnFavoritter();
+}
+
+function tegnFavoritter() {
+  const favBoks = document.getElementById("favoritt-liste");
+  if (!favBoks) return;
+
+  const lagrede = aktiviteter.filter(akt => favoritter.includes(akt.id));
+
+  if (lagrede.length === 0) {
+    favBoks.innerHTML = "<p>Ingen favoritter lagt til ennå.</p>";
+    return;
+  }
+
+  favBoks.innerHTML = "";
+  lagrede.forEach(akt => {
+    const alderTekst = akt.alder === "18-" ? "18+ år" : akt.alder + " år";
+    favBoks.innerHTML += `
+      <div class="kort">
+        <div>
+          <strong>${akt.navn}</strong><br>
+          <small>${akt.pris} | ${alderTekst}</small>
+        </div>
+        <button onclick="byttHjerte(${akt.id})">❤️</button>
+      </div>
+    `;
+  });
 }
 
 function filtrerPris(pris) {
@@ -97,4 +134,5 @@ function filtrerAlder() {
 }
 
 tegnListe(aktiviteter);
+tegnFavoritter();
 oppdaterTilbakeKnapp("skjerm-hjem");
