@@ -28,17 +28,13 @@ JavaScript
 
 **Filstruktur**
 Textforeldres-knad/
-├── index.html
 
-├── foreldre.css
-
-├── foreldre.js
-
-├── img/
-
-│   └── roman.png
-
-└── README.md
+    ├── index.html
+    ├── foreldre.css
+    ├── foreldre.js
+    ├── img/
+    │   └── roman.png
+    └── README.md
 
 **Hvordan bruke appen**
 Start på hjem-skjermen og velg ønsket del
