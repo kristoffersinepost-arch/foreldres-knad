@@ -1,4 +1,3 @@
-// Liste med aktiviteter
 const aktiviteter = [
   { id: 1, navn: "Fotballbane", pris: "Gratis", alder: "6-12" },
   { id: 2, navn: "Tur i skogen", pris: "Gratis", alder: "0-6" },
@@ -7,44 +6,50 @@ const aktiviteter = [
   { id: 5, navn: "Kafé og brettspill", pris: "Lavpris", alder: "18-" }
 ];
 
-// Husker sidene du har vært innom
-let historikk = ["hjem"];
+let historikk = ["skjerm-hjem"];
 
-// Bytter mellom skjermene og lagrer historikk
-function visSkjerm(navn) {
-  const alleSkjermer = document.querySelectorAll('.skjerm');
-  alleSkjermer.forEach(s => s.classList.remove('aktiv'));
+function oppdaterTilbakeKnapp(skjermId) {
+  const knapp = document.getElementById("header-tilbake");
+  if (!knapp) return;
+  knapp.classList.toggle("skjult", skjermId === "skjerm-hjem");
+}
 
-  const valgtSkjerm = document.getElementById(navn);
+function byttSkjerm(navn) {
+  const skjermId = navn.startsWith("skjerm-") ? navn : "skjerm-" + navn;
+
+  document.querySelectorAll(".skjerm").forEach(s => s.classList.remove("aktiv"));
+
+  const valgtSkjerm = document.getElementById(skjermId);
   if (valgtSkjerm) {
-    valgtSkjerm.classList.add('aktiv');
-    if (historikk[historikk.length - 1] !== navn) {
-      historikk.push(navn);
+    valgtSkjerm.classList.add("aktiv");
+    oppdaterTilbakeKnapp(skjermId);
+
+    if (historikk[historikk.length - 1] !== skjermId) {
+      historikk.push(skjermId);
     }
   }
 }
 
-// Går ett steg tilbake (eller til hjem hvis du er på første side)
 function gaatilbake() {
   if (historikk.length > 1) {
     historikk.pop();
-    const forrigeSide = historikk[historikk.length - 1];
+    const forrigeId = historikk[historikk.length - 1];
 
-    const alleSkjermer = document.querySelectorAll('.skjerm');
-    alleSkjermer.forEach(s => s.classList.remove('aktiv'));
+    document.querySelectorAll(".skjerm").forEach(s => s.classList.remove("aktiv"));
 
-    const maalSkjerm = document.getElementById(forrigeSide);
+    const maalSkjerm = document.getElementById(forrigeId);
     if (maalSkjerm) {
-      maalSkjerm.classList.add('aktiv');
+      maalSkjerm.classList.add("aktiv");
+      oppdaterTilbakeKnapp(forrigeId);
     }
   } else {
-    visSkjerm("hjem");
+    byttSkjerm("hjem");
   }
 }
 
-// Viser aktivitetskortene i #liste-boks
 function tegnListe(liste) {
-  const boks = document.getElementById('liste-boks');
+  const boks = document.getElementById("aktivitets-liste");
+  if (!boks) return;
   boks.innerHTML = "";
 
   if (liste.length === 0) {
@@ -54,7 +59,6 @@ function tegnListe(liste) {
 
   liste.forEach(akt => {
     const alderTekst = akt.alder === "18-" ? "18+ år" : akt.alder + " år";
-
     boks.innerHTML += `
       <div class="kort">
         <div>
@@ -67,12 +71,10 @@ function tegnListe(liste) {
   });
 }
 
-// Bare bytter ikon visuelt når man trykker (lagrer ingenting)
 function byttHjerte(knapp) {
   knapp.textContent = knapp.textContent === "🤍" ? "❤️" : "🤍";
 }
 
-// Filtrering på pris
 function filtrerPris(pris) {
   if (pris === "alle") {
     tegnListe(aktiviteter);
@@ -80,20 +82,19 @@ function filtrerPris(pris) {
     const filtrert = aktiviteter.filter(a => a.pris === pris);
     tegnListe(filtrert);
   }
-  visSkjerm('aktiviteter');
+  byttSkjerm("aktiviteter");
 }
 
-// Filtrering på alder
-function filtrer() {
-  const valgtAlder = document.getElementById('alder-valg').value;
+function filtrerAlder() {
+  const valgtAlder = document.getElementById("filter-alder").value;
   if (valgtAlder === "alle") {
     tegnListe(aktiviteter);
   } else {
     const filtrert = aktiviteter.filter(a => a.alder === valgtAlder);
     tegnListe(filtrert);
   }
-  visSkjerm('aktiviteter');
+  byttSkjerm("aktiviteter");
 }
 
-// Viser alle aktiviteter når siden åpnes
 tegnListe(aktiviteter);
+oppdaterTilbakeKnapp("skjerm-hjem");
