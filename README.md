@@ -21,8 +21,9 @@ Profilside
 Navigasjon med tilbake-knapp og bunnmene
 
 **Proggramerings-språk**
-HTML
+HTML,
 CSS
+og
 JavaScript
 
 **Filstruktur**
