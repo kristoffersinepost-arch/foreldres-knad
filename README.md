@@ -18,7 +18,7 @@ Kartvisning med bilde
 Hurtigvalg
 Favoritter
 Profilside
-Navigasjon med tilbake-knapp og bunnmeny
+Navigasjon med tilbake-knapp og bunnmene
 
 **Proggramerings-språk**
 HTML
